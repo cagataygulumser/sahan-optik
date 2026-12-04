@@ -891,6 +891,33 @@ h1,h2,h3{letter-spacing:-.025em}
 .svi.f img{width:100%;height:100%;object-fit:cover}
 .bcd .svi.f{height:210px;background:var(--sand)}
 .bcd:hover .svi.f img{transform:scale(1.05)}
+
+/* açık üst bölüm: beyaz menü ve giriş */
+.tp{background:var(--sand);font-weight:600;letter-spacing:.1em;font-size:12px}
+.tpa::before{background:var(--mute);opacity:.5}
+.tpa.on::before{background:#1FAF5A;opacity:1}
+.hd,.hd.on{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.nav a{font-weight:600;letter-spacing:.09em}
+.nav a:hover{color:var(--sun2)}
+.hd .favb:hover{background:var(--sand)}
+.hd .lng{border:1px solid var(--line)}
+.hd .lng b,.hd .lng i{color:var(--mute)}
+.hd .lng b{background:var(--ink);color:#fff}
+.hd .lng.en b{background:none;color:var(--mute)}
+.hd .lng.en i{background:var(--ink);color:#fff}
+.hd .btn-wa{background:var(--ink);color:#fff}
+.hd .btn-wa:hover{background:var(--sun);color:var(--ink)}
+.burger i{background:var(--ink);box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
+.mm{background:#fff;color:var(--ink)}
+.mm a.l:hover{color:var(--sun2)}
+.mm .x{background:var(--ink);color:#fff}
+.hd :focus-visible,.hr-t :focus-visible,.mm :focus-visible{outline-color:var(--ink)}
+.hr-t{background:#fff;color:var(--ink)}
+.hr-b>p{color:var(--mute)}
+.hr-s{color:var(--mute)}
+.hr-s b{color:var(--ink)}
+.hr-c .btn-w{border-color:var(--ink);color:var(--ink)}
+.hr-c .btn-w:hover{background:var(--ink);color:#fff}
 ]]></b:skin>
 </head>
 <body>
