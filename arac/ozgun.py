@@ -100,13 +100,11 @@ i = s.index('};window.GO_TK=')
 cur = s[s.index('window.GO_EN={'):i]
 s = s[:i] + ''.join(',' + json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v, ensure_ascii=False) for k, v in EN.items() if (json.dumps(k, ensure_ascii=False) + ':') not in cur) + s[i:]
 TICK = """<script>//<![CDATA[
-(function(){var t=document.getElementById('tpt');if(!t||!window.fetch)return;
-fetch('/feeds/posts/summary?alt=json&max-results=10').then(function(r){return r.json()}).then(function(d){
-var e=(d.feed&&d.feed.entry)||[];if(e.length<2)return;var h='';
-e.forEach(function(x){var u='';(x.link||[]).forEach(function(l){if(l.rel=='alternate')u=l.href});
-var s=document.createElement('span');s.textContent=x.title.$t;h+='<a href="'+u+'">'+s.innerHTML+'</a><i></i>'});
+(function(){function go(){var t=document.getElementById('tpt'),L=window.GO_BL||[];if(!t||L.length<2)return;var h='';
+L.forEach(function(x){var s=document.createElement('span');s.textContent=x.t;h+='<a href="'+x.u+'">'+s.innerHTML+'</a><i></i>'});
 t.innerHTML='<b class="tpl">Rehber</b><div class="tpm"><div class="tpr">'+h+h+'</div></div>';
-var r=t.querySelector('.tpr');r.style.animationDuration=Math.max(40,e.length*9)+'s';t.classList.add('on')}).catch(function(){})})();
+t.querySelector('.tpr').style.animationDuration=Math.max(45,L.length*11)+'s';t.classList.add('on')}
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 //]]></script>"""
 rep('</body>', TICK + '</body>')
 open(OUT, 'w', encoding='utf8').write(s)
