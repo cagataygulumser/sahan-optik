@@ -24,9 +24,10 @@ def cut(start, end, src=old, inc=True):
     i = src.index(start); j = src.index(end, i) + (len(end) if inc else 0)
     return src[i:j]
 
+LOGO = open(sys.argv[0].replace('yeni.py', 'logo-inline.svg'), encoding='utf8').read()
+old = re.sub(r'<svg class="lg".*?</svg>', lambda _: LOGO, old, flags=re.S)
 header = cut('<header class="hd"', '</header>')
-header = re.sub(r'(<nav class="nav".*?</nav>)', lambda k: re.sub(r'<svg.*?</svg>', '', k.group(1), flags=re.S), header, flags=re.S)
-header = header.replace('<a href="#hizmetler">Hizmetler</a>', '')
+header = re.sub(r'<a href="#hizmetler">.*?</a>', '', header, flags=re.S)
 mm = cut('<div class="mm"', "WhatsApp'tan yazın</a></div>")
 mm = re.sub(r'<a class="l" href="#hizmetler">.*?</a>', '', mm, flags=re.S)
 lens = cut('<section class="sec" id="lens"', '</section>').replace('<section class="sec" id="lens" style="padding-top:0">', '<section class="sec lz" id="lens">')
@@ -78,8 +79,8 @@ new_main = '''<main id="ust">
 <section class="mq" id="mq" aria-label="Markalar"></section>
 
 <section class="wrap kbs rv" id="hizmetler"><h2 class="sr">Hizmetler</h2>
-<a class="kb kb1" href="#koleksiyon"><i>01</i><span><b>Güneş gözlüğü</b><em>Şekle, markaya ve ölçüye göre filtreleyin →</em></span></a>
-<a class="kb kb2" data-msg="Merhaba, numaralı gözlük için bilgi almak istiyorum." href="#"><i>02</i><span><b>Numaralı gözlük</b><em>Reçetenizi getirin, camınızı birlikte seçelim →</em></span></a>
+<a class="kb kb1" href="#koleksiyon"><img class="kbi" loading="lazy" src="https://images.unsplash.com/photo-1519536884455-1a7a58a25322?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="" /><i>01</i><span><b>Güneş gözlüğü</b><em>Şekle, markaya ve ölçüye göre filtreleyin →</em></span></a>
+<a class="kb kb2" data-msg="Merhaba, numaralı gözlük için bilgi almak istiyorum." href="#"><img class="kbi" loading="lazy" src="https://images.unsplash.com/photo-1534078477103-9f6a18b3a5e2?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="" /><i>02</i><span><b>Numaralı gözlük</b><em>Reçetenizi getirin, camınızı birlikte seçelim →</em></span></a>
 <a class="kb kb3" href="#lens"><i>03</i><span><b>Kontakt lens</b><em>Kullandığınız lensi bulun, WhatsApp'tan danışın →</em></span></a>
 </section>
 
@@ -105,7 +106,7 @@ new_main = '''<main id="ust">
 <section class="sec" id="magaza"><div class="wrap">
 <div class="sec-h rv"><h2>İki şube,<br />tek şehir: Kayseri</h2><p>Uğrayın, gözlükleri yerinde deneyin.</p></div>
 <div class="brs rv">
-''' + sube(' id="acb2"', 'Şehir Hastanesi karşısı', 'Şehir Hastanesi şubesi', MAPS1, 'Şeker Mah., Muhsin Yazıcıoğlu Blv. No:74/F, 38070 Kocasinan / Kayseri', '905516885522', '0551 688 55 22', 'Hafta içi 08.30 – 21.00 · Cumartesi 08.30 – 17.00 · Pazar kapalı', DIR1) + sube('', '2. şube', 'Mimsin şubesi', MAPS2, 'Mimsin, Kayseri', '905515633800', '0551 563 38 00', '', MAPS2) + '''</div>
+''' + sube(' id="acb2"', 'Şehir Hastanesi karşısı', 'Şehir Hastanesi şubesi', MAPS1, 'Şeker Mah., Muhsin Yazıcıoğlu Blv. No:74/F, 38070 Kocasinan / Kayseri', '905516885522', '0551 688 55 22', 'Hafta içi 08.30 – 21.00 · Cumartesi 08.30 – 17.00 · Pazar kapalı', DIR1) + sube('', '2. şube', 'Mimsin şubesi', MAPS2, 'Mimsin, Kayseri', '905515633800', '0551 563 38 00', 'Hafta içi 08.30 – 21.00 · Cumartesi 08.30 – 17.00 · Pazar kapalı', MAPS2) + '''</div>
 <div class="map rv"><iframe title="Şahan Optik harita" loading="lazy" data-emb="Haritayı göster" data-src="https://www.google.com/maps?q=''' + LAT + '''&amp;z=17&amp;output=embed"></iframe></div>
 <div class="gg"><a class="btn btn-k btn-sm" href="''' + MAPS1 + '''" target="_blank" rel="noopener">Google yorumlarını okuyun</a><a class="btn btn-l btn-sm" href="https://search.google.com/local/writereview?placeid=''' + PID + '''" target="_blank" rel="noopener">Yorum yazın</a><a class="btn btn-l btn-sm" href="https://www.instagram.com/sahanoptik" target="_blank" rel="noopener">@sahanoptik</a></div>
 </div></section>
@@ -160,6 +161,9 @@ s = s[:i] + "(function(){var o=acik();['#acb','#acb2'].forEach(function(q,k){var
 # iletişim sayfası iki şubenin satırlarını da alsın
 rep("$('#magaza .rows').innerHTML", "$$('#magaza .rows').map(function(r){return r.innerHTML}).join('')")
 rep("$('.mh h1')", "$('.hr h1')", 3)
+
+BF = ['1561301028-afb489ade36a', '1544715008-3e80206edd9e', '1590412732351-8afb84aa0dd4', '1582142366243-0b6a4aca0d99', '1514908194807-7c111c343975', '1486250944723-86bca2b15b06']
+rep("function bcov(b){", "var BF=" + json.dumps(['https://images.unsplash.com/photo-%s?auto=format&fit=crop&w=900&q=70' % x for x in BF]) + ";function bcov(b){var f=BF[BL.indexOf(b)];if(f)return '<span class=\"svi f\"><img loading=\"lazy\" src=\"'+f+'\" alt=\"\"></span>';")
 
 # EN ekleri
 EN = {"Doğru çerçeve,": "The right frame,", "net görüş.": "clear vision.",
