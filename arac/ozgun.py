@@ -49,7 +49,9 @@ h = sub('<section class="mq"', '</section>\n\n', '', h)
 # üç başlık
 h = h.replace('<i>01</i>', '<i>№ 1</i>').replace('<i>02</i>', '<i>№ 2</i>').replace('<i>03</i>', '<i>№ 3</i>')
 assert h.count('<a class="kb kb3" href="#lens">') == 1
-h = h.replace('<a class="kb kb3" href="#lens">', '<a class="kb kb3" href="#lens"><img class="kbi" loading="lazy" src="https://cdn.jsdelivr.net/gh/cagataygulumser/sahan-optik@be37c98/lens/1day-acuvue-moist.webp" alt="" />')
+h = h.replace('<a class="kb kb3" href="#lens">', '<a class="kb kb3" href="#lens"><img class="kbi" loading="lazy" src="https://images.unsplash.com/photo-1599243315159-faa0eac09ec1?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="" />')
+h, nk = re.subn(r'(<img class="kbi"[^>]*/>)', r'<span class="kbf">\1</span>', h)
+assert nk == 3, nk
 
 # koleksiyon notu
 a = '<div class="sec-h rv"><h2>Koleksiyon</h2>'

@@ -58,7 +58,6 @@ h1 em,h2 em{font-style:italic;color:var(--sun2)}
 .kb i,.kb1 i,.kb2 i{font:italic 500 20px/1 var(--s);color:var(--sun2);margin-top:6px}
 .kb b{font:500 clamp(26px,2.6vw,36px)/1.05 var(--s);letter-spacing:-.02em}
 .kb em,.kb1 em,.kb2 em{color:var(--mute)}
-.kb2{margin-top:clamp(0px,4vw,56px)}
 .kh{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
 
 /* yüz şekli */
@@ -111,3 +110,11 @@ h1 em,h2 em{font-style:italic;color:var(--sun2)}
 }
 .kb3 .kbi{background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:12%}
 .pl4 img{aspect-ratio:9/14}
+
+/* kırmızı kurumsal filtre */
+.kbf{position:relative;display:block;order:-1;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:#111}
+.kbf::after{content:"";position:absolute;inset:0;background:#D7192A;mix-blend-mode:multiply;opacity:.85;transition:opacity .45s}
+.kbf .kbi,.kb3 .kbf .kbi{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;padding:0;background:none;box-shadow:none;filter:grayscale(1) contrast(1.2) brightness(1.08);transition:filter .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.kb:hover .kbf::after,.kb:focus-visible .kbf::after{opacity:0}
+.kb:hover .kbf .kbi,.kb:focus-visible .kbf .kbi{filter:none;transform:scale(1.04);opacity:1}
+@media(max-width:900px){.kbf{aspect-ratio:16/9}}
