@@ -1097,6 +1097,10 @@ h1 em,h2 em{font-style:italic;color:var(--sun2)}
 @media(max-width:900px){.nv-k{inset:0}.nv .nv-n{bottom:-34px}.nv .ok{display:none}.nv-k{cursor:auto}}
 @media(prefers-reduced-motion:reduce){.nv-r{animation:none}}
 @media(max-width:900px){.nv .nv-n{right:auto;left:2%}.nv-r{right:-2%}}
+.nv .ok{display:none}
+.nv .nv-n{right:4%;bottom:-40px;left:auto}
+.nv .nv-n::before{content:"↑ ";font-family:var(--b);font-weight:400;font-size:.8em}
+@media(max-width:900px){.nv .nv-n{right:auto;left:2%}}
 
 /* siyah-beyaz-kırmızı: kırmızı zeminde beyaz yazı */
 .btn-s,.btn-s:hover,.go i,.card:hover .go i,.fd summary em,.favb i,.ltab button.on i,.bd span.du,.yb-o button:hover{color:#fff}
