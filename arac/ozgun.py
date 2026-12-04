@@ -12,6 +12,11 @@ def rep(a, b, n=1):
     assert s.count(a) == n, (s.count(a), a[:80])
     s = s.replace(a, b)
 
+# markalar: Seçkin tarzı fotoğraflı kartlar
+rep("""'<button data-b="'+esc(n)+'" class="'+(p.x?'plain':'')+'" aria-label="'+esc(n)+' modellerini göster"><span class="bt">'+(LG[n]?'<img class="bl" src="'+LG[n]+'" alt="">':'')+'<b>'+esc(n)+'</b><small>'+L.length+' model <i>→</i></small></span><span class="bi"><img loading="lazy" width="800" height="500" src="'+IMG+p.s+'-t.webp" alt=""></span></button>'""",
+    """'<button data-b="'+esc(n)+'" class="mkc" aria-label="'+esc(n)+' modellerini göster"><span class="mkc-g"><img loading="lazy" width="800" height="500" src="'+IMG+p.s+'-t.webp" alt=""></span><span class="mkc-m"><small>'+(KO[n]||'Gözlük markası')+'</small><b lang="en">'+esc(n)+'</b><span>'+L.length+' model</span></span><span class="mkc-ok" aria-hidden="true">→</span></button>'""")
+rep("var LG=window.GO_LOGOS||{};", "var LG=window.GO_LOGOS||{};var KO={'Arnette':'ABD · Kaliforniya','Burberry':'İngiltere · Londra','Carrera':'İtalya','Dsquared2':'İtalya · Milano','Emporio Armani':'İtalya · Milano','Ferrari':'İtalya · Maranello','Hawk':'Türkiye','Hermossa':'Türkiye','Hugo Boss':'Almanya','Lacoste':'Fransa · Paris','Miu Miu':'İtalya · Milano','Moschino':'İtalya · Milano','Osse':'Türkiye','Persol':'İtalya · Torino','Prada':'İtalya · Milano','Swarovski':'Avusturya','Tommy Hilfiger':'ABD · New York','Vogue':'İtalya'};")
+
 # yazı tipleri + CSS
 rep('family=Sora:wght@600;700;800&amp;', 'family=Sora:wght@600;700;800&amp;family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&amp;family=Caveat:wght@600;700&amp;')
 rep(']]></b:skin>', open(sys.argv[0].replace('ozgun.py', 'ozgun.css'), encoding='utf8').read() + ']]></b:skin>')
@@ -93,6 +98,9 @@ h = h.replace(a, '<a class="fab2" href="/p/yuz-sekli-rehberi.html" aria-label="Y
 a = '<div><b>Bize ulaşın</b>'
 assert h.count(a) == 1
 h = h.replace(a, '<div class="fa"><b>Optik araçlar</b><a href="/p/cam-gosterim-studyosu.html">Cam Gösterim Stüdyosu</a><a href="/p/pd-ve-montaj-yuksekligi-olcer.html">PD ve Montaj Yüksekliği Ölçer</a><a href="/p/gozluk-cami-simulatoru.html">Gözlük Camı Simülatörü</a><a href="/p/optik-araclar.html">Tüm araçlar →</a></div>' + a)
+a = '<div class="brands rv" id="brands"></div>'
+assert h.count(a) == 1
+h = h.replace(a, '<div class="mkg rv" id="brands"></div>')
 for need in ['id="hp"', 'id="hpd"', 'id="bnc"', 'id="bnm"', 'id="asb2"', 'id="grid"', 'id="yzt"', 'id="acb2"']:
     assert h.count(need) == 1, need
 s = s[:m.start(1)] + json.dumps(h, ensure_ascii=False) + s[m.end(1):]
