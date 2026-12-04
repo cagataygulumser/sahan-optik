@@ -78,6 +78,12 @@ h = h.replace('</div>\n<div class="map rv">', '</div></div>\n<div class="map rv"
 a = '<span>Kayseri · Şehir Hastanesi karşısı ve Mimsin</span>'
 assert h.count(a) == 1
 h = h.replace(a, '<div class="tpt" id="tpt"><span class="tpd">Kayseri · Şehir Hastanesi karşısı ve Mimsin</span></div>')
+a = '<a class="fab" data-wa=""'
+assert h.count(a) == 1
+h = h.replace(a, '<a class="fab2" href="/p/yuz-sekli-rehberi.html" aria-label="Yüz şekline göre gözlük seçimi"><span class="fab2-t"><b>Yüzüme hangi gözlük?</b>Yüz şekline göre seçim</span><svg viewBox="-64 -64 128 128" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="-28" cy="0" r="24"/><circle cx="28" cy="0" r="24"/><path d="M-4 -5Q0 -12 4 -5"/><path d="M-52 -8L-61 -15M52 -8L61 -15"/></g></svg></a>' + a)
+a = '<div><b>Bize ulaşın</b>'
+assert h.count(a) == 1
+h = h.replace(a, '<div class="fa"><b>Optik araçlar</b><a href="/p/cam-gosterim-studyosu.html">Cam Gösterim Stüdyosu</a><a href="/p/pd-ve-montaj-yuksekligi-olcer.html">PD ve Montaj Yüksekliği Ölçer</a><a href="/p/gozluk-cami-simulatoru.html">Gözlük Camı Simülatörü</a><a href="/p/optik-araclar.html">Tüm araçlar →</a></div>' + a)
 for need in ['id="hp"', 'id="hpd"', 'id="bnc"', 'id="bnm"', 'id="asb2"', 'id="grid"', 'id="yzt"', 'id="acb2"']:
     assert h.count(need) == 1, need
 s = s[:m.start(1)] + json.dumps(h, ensure_ascii=False) + s[m.end(1):]
@@ -94,7 +100,7 @@ EN = {"Kayseri · 2 şube": "Kayseri · 2 branches", "Gözlük seçmek": "Choosi
       "Çay demli, ikram bizden": "The tea is brewed and on us", "Masada gördüğünüz her şey ikramımızdır. Acele etmeden bakın.": "Everything you see on the table is our treat. Take your time.",
       "Önce yüzünüze bakarız": "We look at your face first", "Gözlük seçmek tarz kadar yüz şekli ve ölçü işidir; birlikte deneriz.": "Choosing glasses is as much about face shape and size as style; we try them on together.",
       "Fiyatı tek mesajla söyleriz": "One message gets you the price", "WhatsApp'tan yazın; fiyat ve stok bilgisini hemen iletelim.": "Message us on WhatsApp and we send price and stock right away.",
-      "Erciyes'in eteğinde": "At the foot of Mount Erciyes", "İki şube,": "Two branches,", "Şubelerimiz": "Our branches", "yolunuz düşerse, çay hazır": "drop by, the tea is ready", "tek şehir:": "one city:", "Şehir Hastanesi karşısındayız": "Opposite the City Hospital",
+      "Erciyes'in eteğinde": "At the foot of Mount Erciyes", "Yüzüme hangi gözlük?": "Which frame suits me?", "Yüz şekline göre seçim": "Choose by face shape", "İki şube,": "Two branches,", "Şubelerimiz": "Our branches", "yolunuz düşerse, çay hazır": "drop by, the tea is ready", "tek şehir:": "one city:", "Şehir Hastanesi karşısındayız": "Opposite the City Hospital",
       "Şahan Optik mağazasından bir kare": "A moment from the Şahan Optik shop", "Şahan Optik mağazasının önü": "The Şahan Optik shopfront"}
 i = s.index('};window.GO_TK=')
 cur = s[s.index('window.GO_EN={'):i]
@@ -107,5 +113,17 @@ t.querySelector('.tpr').style.animationDuration=Math.max(60,L.length*14)+'s';t.c
 if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 //]]></script>"""
 rep('</body>', TICK + '</body>')
+ARAC = """<script>//<![CDATA[
+(function(){var R={'/p/optik-araclar.html':['merkez','Optik araçlar'],'/p/pd-ve-montaj-yuksekligi-olcer.html':['olcer','PD ve Montaj Yüksekliği Ölçer'],'/p/gozluk-cami-simulatoru.html':['simulator','Gözlük Camı Simülatörü'],'/p/cam-gosterim-studyosu.html':['studyo','Cam Gösterim Stüdyosu']};
+var q=(location.search.match(/[?&]arac=([a-z]+)/)||[])[1],r=R[location.pathname];if(!r&&q)for(var k in R)if(R[k][0]===q)r=R[k];
+var fb=document.querySelector('.fab2');
+if(!r){if(fb&&!sessionStorage.getItem('fab2')){setTimeout(function(){fb.classList.add('ilk')},2500);setTimeout(function(){fb.classList.remove('ilk')},8500);try{sessionStorage.setItem('fab2','1')}catch(e){}}return}
+function go(){var u=document.getElementById('ust');if(!u)return;document.body.classList.add('sp','so-arac-sayfa');var h0=document.querySelector('.hr h1');if(h0)h0.remove();
+u.insertAdjacentHTML('afterbegin','<div class="spw sp-arac"><div class="wrap"><nav class="bc" aria-label="Konum"><a href="/">Ana sayfa</a><span>/</span>'+(r[0]!=='merkez'?'<a href="/p/optik-araclar.html">Optik araçlar</a><span>/</span>':'')+'<b>'+r[1]+'</b></nav><div class="so-arac" data-arac="'+r[0]+'"></div></div></div>');
+document.title=r[1]+' | Şahan Optik Kayseri';var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/cagataygulumser/sahan-optik@ARACSHA/araclar/yukle.js';s.charset='utf-8';document.body.appendChild(s)}
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+//]]></script>"""
+ARACSHA = open('/home/claude/w2/ARACSHA').read().strip()
+rep('</body>', ARAC.replace('ARACSHA', ARACSHA) + '</body>')
 open(OUT, 'w', encoding='utf8').write(s)
 print('özgün yazıldı', len(s))

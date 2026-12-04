@@ -139,3 +139,21 @@ h1 em,h2 em{font-style:italic;color:var(--sun2)}
 @keyframes tpk{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tpr{animation:none}.tpm{overflow-x:auto}}
 @media(max-width:900px){.tpl{display:none}.tpm{-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}}
+
+/* üstte orijinal WhatsApp rengi */
+.hd .btn-wa,.hd .btn-wa:visited{background:#25D366;color:#fff}
+.hd .btn-wa:hover{background:#1DA851;color:#fff}
+/* sağ alt: yüz şekli düğmesi (WhatsApp'ın üstünde) */
+.fab2{position:fixed;right:18px;bottom:90px;z-index:40;width:60px;height:60px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(215,25,42,.75);transition:transform .2s}
+.fab2:hover{transform:scale(1.08)}
+.fab2 svg{width:40px;height:40px}
+.fab2-t{position:absolute;right:72px;top:50%;transform:translate(8px,-50%);opacity:0;pointer-events:none;white-space:nowrap;background:#fff;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:500 12.5px/1.35 var(--b);box-shadow:0 10px 24px -12px rgba(0,0,0,.35);transition:.25s;text-align:left}
+.fab2-t b{display:block;color:var(--ink);font:700 14px/1.3 var(--b)}
+.fab2-t::after{content:"";position:absolute;right:-6px;top:50%;width:10px;height:10px;background:#fff;border:1px solid var(--line);border-left:0;border-bottom:0;transform:translateY(-50%) rotate(45deg)}
+.fab2:hover .fab2-t,.fab2:focus-visible .fab2-t,.fab2.ilk .fab2-t{opacity:1;transform:translate(0,-50%)}
+@media(max-width:700px){.fab2{width:54px;height:54px;bottom:84px}.fab2 svg{width:36px;height:36px}.fab2-t{display:none}}
+@media print{.fab2{display:none}}
+
+/* alt kısım: optik araçlar sütunu */
+@media(min-width:1021px){.fg{grid-template-columns:1.4fr 1fr 1fr 1fr 1.15fr 1.1fr}}
+.fa a:last-child{color:var(--sun)!important;font-weight:700}
