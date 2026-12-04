@@ -129,12 +129,12 @@ h1 em,h2 em{font-style:italic;color:var(--sun2)}
 .tp .wrap{align-items:center}
 .tpt{min-width:0;flex:1;display:flex;align-items:center;gap:14px}
 .tpt.on .tpd{display:none}
-.tpl{flex:none;font-size:10.5px;letter-spacing:.14em;color:#fff;background:var(--sun2);padding:3px 8px 2px;border-radius:2px}
+.tpl{flex:none;font:700 18px/1 var(--h);letter-spacing:0;text-transform:none;color:var(--sun2);transform:rotate(-2deg);padding:0 2px}
 .tpm{flex:1;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .tpr{display:inline-flex;align-items:center;white-space:nowrap;animation:tpk 60s linear infinite;will-change:transform}
-.tpr a{text-transform:none;letter-spacing:.01em;font-weight:500;font-size:13px;color:#3C3C3C;transition:color .2s}
+.tpr a{text-transform:none;letter-spacing:.01em;font-weight:500;font-size:13px;color:#555;transition:color .2s}
 .tpr a:hover{color:var(--sun2)}
-.tpr i{width:4px;height:4px;border-radius:50%;background:var(--sun2);margin:0 22px;opacity:.7;flex:none}
+.tpr i{width:3px;height:3px;border-radius:50%;background:#9A9A9A;margin:0 26px;flex:none}
 .tpt:hover .tpr{animation-play-state:paused}
 @keyframes tpk{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tpr{animation:none}.tpm{overflow-x:auto}}

@@ -102,8 +102,8 @@ s = s[:i] + ''.join(',' + json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v
 TICK = """<script>//<![CDATA[
 (function(){function go(){var t=document.getElementById('tpt'),L=window.GO_BL||[];if(!t||L.length<2)return;var h='';
 L.forEach(function(x){var s=document.createElement('span');s.textContent=x.t;h+='<a href="'+x.u+'">'+s.innerHTML+'</a><i></i>'});
-t.innerHTML='<b class="tpl">Rehber</b><div class="tpm"><div class="tpr">'+h+h+'</div></div>';
-t.querySelector('.tpr').style.animationDuration=Math.max(45,L.length*11)+'s';t.classList.add('on')}
+t.innerHTML='<b class="tpl">rehberden</b><div class="tpm"><div class="tpr">'+h+h+'</div></div>';
+t.querySelector('.tpr').style.animationDuration=Math.max(60,L.length*14)+'s';t.classList.add('on')}
 if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 //]]></script>"""
 rep('</body>', TICK + '</body>')
