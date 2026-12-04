@@ -158,30 +158,6 @@ h1 em,h2 em{font-style:italic;color:var(--sun2)}
 @media(min-width:1021px){.fg{grid-template-columns:1.4fr 1fr 1fr 1fr 1.15fr 1.1fr}}
 .fa a:last-child{color:var(--sun)!important;font-weight:700}
 
-/* giriş: camın içinden Erciyes */
-.nv{--img:url(https://images.unsplash.com/photo-1623007241547-954541fd7760?auto=format&fit=crop&w=1800&q=78)}
-.nv-k{position:absolute;inset:0 0 0 6%;border-radius:6px;overflow:hidden;background:#1a1a1a;cursor:none;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);--x:50%;--y:42%;--r:60px;--d:70px;--gw:300px;touch-action:pan-y}
-.nv-b,.nv-s{position:absolute;inset:0;background:var(--img) 56% 44%/auto 165% no-repeat}
-.nv-b{filter:blur(8px) grayscale(.5) brightness(.93) contrast(.9);transform:scale(1.03)}
-.nv-s{-webkit-mask:radial-gradient(circle var(--r) at calc(var(--x) - var(--d)) var(--y),#000 98%,transparent 100%),radial-gradient(circle var(--r) at calc(var(--x) + var(--d)) var(--y),#000 98%,transparent 100%);mask:radial-gradient(circle var(--r) at calc(var(--x) - var(--d)) var(--y),#000 98%,transparent 100%),radial-gradient(circle var(--r) at calc(var(--x) + var(--d)) var(--y),#000 98%,transparent 100%);filter:saturate(1.25) contrast(1.08)}
-.nv-g{position:absolute;left:var(--x);top:var(--y);width:var(--gw);height:auto;transform:translate(-50%,-50%) rotate(var(--tilt,0deg));filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));pointer-events:none}
-.nv-k::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.5));pointer-events:none}
-.nv-c{position:absolute;left:22px;bottom:20px;z-index:2;color:#fff;font:600 13px/1.3 var(--b);letter-spacing:.02em}
-.nv-c b{display:block;font:italic 500 34px/1 var(--s);letter-spacing:-.01em;margin-bottom:4px}
-.nv-l{position:absolute;z-index:2;top:18px;font:700 11px var(--b);letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.nv-l1{left:18px}.nv-l2{right:18px;background:var(--sun)}
-.nv-r{position:absolute;right:-3%;top:-5%;z-index:3;width:clamp(92px,9vw,124px);animation:nvr 22s linear infinite;filter:drop-shadow(0 12px 18px rgba(176,18,31,.35))}
-@keyframes nvr{to{transform:rotate(360deg)}}
-.nv .nv-n{position:absolute;right:2%;bottom:-38px;top:auto;transform:rotate(-3deg)}
-.nv .ok{right:auto;left:62%;top:auto;bottom:-44px;width:60px;transform:scaleY(-1) rotate(160deg)}
-@media(max-width:900px){.nv-k{inset:0}.nv .nv-n{bottom:-34px}.nv .ok{display:none}.nv-k{cursor:auto}}
-@media(prefers-reduced-motion:reduce){.nv-r{animation:none}}
-@media(max-width:900px){.nv .nv-n{right:auto;left:2%}.nv-r{right:-2%}}
-.nv .ok{display:none}
-.nv .nv-n{right:4%;bottom:-40px;left:auto}
-.nv .nv-n::before{content:"\2191\00a0";font-family:var(--b);font-weight:400;font-size:.8em}
-@media(max-width:900px){.nv .nv-n{right:auto;left:2%}}
-
 /* markalar: fotoğraflı marka kartları */
 .mkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:16px}
 .mkc{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;padding:0;font:inherit;color:var(--ink);transition:transform .25s,box-shadow .25s,border-color .25s}
@@ -196,3 +172,27 @@ h1 em,h2 em{font-style:italic;color:var(--sun2)}
 .mkc-ok{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px;opacity:0;transition:.25s;box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
 .mkc:hover .mkc-ok,.mkc:focus-visible .mkc-ok{opacity:1;background:var(--sun);color:#fff}
 @media(max-width:700px){.mkg{grid-template-columns:1fr 1fr;gap:10px}.mkc-m{padding:10px 12px 12px}.mkc-m b{font-size:18px}}
+
+/* giriş: tek sahne — Erciyes tüm alana yayılır, camlardan net görünür */
+.hr1{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(560px,46vw,720px);justify-content:center}
+.hr1 .hr-in{grid-template-columns:1fr;position:relative;z-index:2;pointer-events:none}
+.hr1 .hr-t{max-width:610px;pointer-events:auto}
+.hr1 .hr-t .hr-ek{margin-left:0}
+.nv{position:absolute;inset:0;z-index:1;--img:url(https://images.unsplash.com/photo-1623007241547-954541fd7760?auto=format&fit=crop&w=2000&q=78)}
+.nv-k{position:absolute;top:0;bottom:0;left:24%;right:0;overflow:hidden;--x:60%;--y:37%;--r:80px;--d:90px;--gw:440px;
+  -webkit-mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 14%,rgba(0,0,0,.45) 28%,rgba(0,0,0,.85) 42%,#000 52%);mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 14%,rgba(0,0,0,.45) 28%,rgba(0,0,0,.85) 42%,#000 52%)}
+.nv-b,.nv-s{position:absolute;inset:0;background:var(--img) 50% 40%/cover no-repeat}
+.nv-b{filter:blur(7px) grayscale(.45) brightness(1.02) contrast(.9);transform:scale(1.04)}
+.nv-s{-webkit-mask:radial-gradient(circle var(--r) at calc(var(--x) - var(--d)) var(--y),#000 98%,transparent 100%),radial-gradient(circle var(--r) at calc(var(--x) + var(--d)) var(--y),#000 98%,transparent 100%);mask:radial-gradient(circle var(--r) at calc(var(--x) - var(--d)) var(--y),#000 98%,transparent 100%),radial-gradient(circle var(--r) at calc(var(--x) + var(--d)) var(--y),#000 98%,transparent 100%);filter:saturate(1.25) contrast(1.08)}
+.nv-g{position:absolute;left:var(--x);top:var(--y);width:var(--gw);height:auto;transform:translate(-50%,-50%) rotate(var(--tilt,0deg));filter:drop-shadow(0 12px 16px rgba(0,0,0,.35));pointer-events:none}
+.nv-k::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.42));pointer-events:none}
+.nv-c{position:absolute;right:clamp(96px,8vw,120px);bottom:30px;z-index:2;margin:0;text-align:right;color:#fff;font:600 13px/1.3 var(--b);letter-spacing:.02em}
+.nv-c b{display:block;font:italic 500 clamp(30px,3vw,42px)/1 var(--s);letter-spacing:-.01em;margin:4px 0}
+.nv-c .el{display:block;color:#fff;font-size:22px;transform:rotate(-3deg);margin:0 0 6px}
+@media(max-width:900px){
+ .hr1{min-height:0;justify-content:flex-start}
+ .hr1 .hr-in{order:1;padding-bottom:0}
+ .nv{order:2;position:relative;inset:auto;height:min(118vw,560px);margin-top:-24px}
+ .nv-k{left:0;-webkit-mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 14%,#000 30%);mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 14%,#000 30%)}
+ .nv-c{right:auto;left:20px;text-align:left;bottom:20px}
+}
