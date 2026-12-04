@@ -34,8 +34,8 @@ def sub(start, end, new, src):
     return src[:i] + new + src[j:]
 
 # giriş
-hero = ('<section class="hr"><div class="wrap hr-in">\n<div class="hr-t">\n<p class="hr-e">Kayseri · 2 şube</p>\n'
-        '<h1><span class="sr">Şahan Optik · Kayseri güneş gözlüğü, numaralı gözlük ve kontakt lens. </span>Gözlük seçmek<br />sadece <em>tarz' + UZ + '</em> meselesi<br />değildir.</h1>\n'
+hero = ('<section class="hr"><div class="wrap hr-in">\n<div class="hr-t">\n' + ERC + '<p class="el hr-ek">Erciyes\'in eteğinde</p>\n'
+        '<h1><span class="sr">Şahan Optik · Kayseri güneş gözlüğü, numaralı gözlük ve kontakt lens. </span>İki şube,<br />tek şehir: <em>Kayseri' + UZ + '</em></h1>\n'
         '<p class="hr-l">Yüzünüze, numaranıza ve gününüze uyanı birlikte buluruz. Acele yok; çayınız da bizden.</p>\n'
         '<div class="hr-c"><a class="btn btn-k" href="#koleksiyon">Koleksiyona göz atın</a><button class="btn btn-l" id="asb2">Bana uygun olanı bul</button></div>\n'
         '<p class="hr-s"><b id="bnc"></b><span>model</span><i></i><b id="bnm"></b><span>marka</span><i></i><b>2</b><span>şube</span></p>\n</div>\n'
@@ -70,11 +70,14 @@ h = sub('<section class="wrap rv"><div class="why">', '</section>', neden, h)
 # şubeler
 a = '<div class="sec-h rv"><h2>İki şube,<br />tek şehir: Kayseri</h2>'
 assert h.count(a) == 1
-h = h.replace(a, '<div class="sec-h rv"><div>' + ERC + '<span class="el">Erciyes\'in eteğinde</span><h2>İki şube,<br />tek şehir: <em>Kayseri</em></h2></div>')
+h = h.replace(a, '<div class="sec-h rv"><div><span class="el">yolunuz düşerse, çay hazır</span><h2>Şubelerimiz</h2></div>')
 assert h.count('<div class="brs rv">') == 1 and h.count('</div>\n<div class="map rv">') == 1
 h = h.replace('<div class="brs rv">', '<div class="bw rv">' + fig('pl4', 'vitrin', 'Şahan Optik mağazasının önü', 'Şehir Hastanesi karşısındayız') + '<div class="brs">')
 h = h.replace('</div>\n<div class="map rv">', '</div></div>\n<div class="map rv">')
 
+a = '<span>Kayseri · Şehir Hastanesi karşısı ve Mimsin</span>'
+assert h.count(a) == 1
+h = h.replace(a, '<div class="tpt" id="tpt"><span class="tpd">Kayseri · Şehir Hastanesi karşısı ve Mimsin</span></div>')
 for need in ['id="hp"', 'id="hpd"', 'id="bnc"', 'id="bnm"', 'id="asb2"', 'id="grid"', 'id="yzt"', 'id="acb2"']:
     assert h.count(need) == 1, need
 s = s[:m.start(1)] + json.dumps(h, ensure_ascii=False) + s[m.end(1):]
@@ -91,10 +94,20 @@ EN = {"Kayseri · 2 şube": "Kayseri · 2 branches", "Gözlük seçmek": "Choosi
       "Çay demli, ikram bizden": "The tea is brewed and on us", "Masada gördüğünüz her şey ikramımızdır. Acele etmeden bakın.": "Everything you see on the table is our treat. Take your time.",
       "Önce yüzünüze bakarız": "We look at your face first", "Gözlük seçmek tarz kadar yüz şekli ve ölçü işidir; birlikte deneriz.": "Choosing glasses is as much about face shape and size as style; we try them on together.",
       "Fiyatı tek mesajla söyleriz": "One message gets you the price", "WhatsApp'tan yazın; fiyat ve stok bilgisini hemen iletelim.": "Message us on WhatsApp and we send price and stock right away.",
-      "Erciyes'in eteğinde": "At the foot of Mount Erciyes", "tek şehir:": "one city:", "Şehir Hastanesi karşısındayız": "Opposite the City Hospital",
+      "Erciyes'in eteğinde": "At the foot of Mount Erciyes", "İki şube,": "Two branches,", "Şubelerimiz": "Our branches", "yolunuz düşerse, çay hazır": "drop by, the tea is ready", "tek şehir:": "one city:", "Şehir Hastanesi karşısındayız": "Opposite the City Hospital",
       "Şahan Optik mağazasından bir kare": "A moment from the Şahan Optik shop", "Şahan Optik mağazasının önü": "The Şahan Optik shopfront"}
 i = s.index('};window.GO_TK=')
 cur = s[s.index('window.GO_EN={'):i]
 s = s[:i] + ''.join(',' + json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v, ensure_ascii=False) for k, v in EN.items() if (json.dumps(k, ensure_ascii=False) + ':') not in cur) + s[i:]
+TICK = """<script>//<![CDATA[
+(function(){var t=document.getElementById('tpt');if(!t||!window.fetch)return;
+fetch('/feeds/posts/summary?alt=json&max-results=10').then(function(r){return r.json()}).then(function(d){
+var e=(d.feed&&d.feed.entry)||[];if(e.length<2)return;var h='';
+e.forEach(function(x){var u='';(x.link||[]).forEach(function(l){if(l.rel=='alternate')u=l.href});
+var s=document.createElement('span');s.textContent=x.title.$t;h+='<a href="'+u+'">'+s.innerHTML+'</a><i></i>'});
+t.innerHTML='<b class="tpl">Rehber</b><div class="tpm"><div class="tpr">'+h+h+'</div></div>';
+var r=t.querySelector('.tpr');r.style.animationDuration=Math.max(40,e.length*9)+'s';t.classList.add('on')}).catch(function(){})})();
+//]]></script>"""
+rep('</body>', TICK + '</body>')
 open(OUT, 'w', encoding='utf8').write(s)
 print('özgün yazıldı', len(s))
