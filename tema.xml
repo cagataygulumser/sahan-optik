@@ -1445,7 +1445,7 @@ var fb=document.querySelector('.fab2');
 if(!r){if(fb&&!sessionStorage.getItem('fab2')){setTimeout(function(){fb.classList.add('ilk')},2500);setTimeout(function(){fb.classList.remove('ilk')},8500);try{sessionStorage.setItem('fab2','1')}catch(e){}}return}
 function go(){var u=document.getElementById('ust');if(!u)return;document.body.classList.add('sp','so-arac-sayfa');var h0=document.querySelector('.hr h1');if(h0)h0.remove();
 u.insertAdjacentHTML('afterbegin','<div class="spw sp-arac"><div class="wrap"><nav class="bc" aria-label="Konum"><a href="/">Ana sayfa</a><span>/</span>'+(r[0]!=='merkez'?'<a href="/p/optik-araclar.html">Optik araçlar</a><span>/</span>':'')+'<b>'+r[1]+'</b></nav><div class="so-arac" data-arac="'+r[0]+'"></div></div></div>');
-document.title=r[1]+' | Şahan Optik Kayseri';var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/cagataygulumser/sahan-optik@5051c29/araclar/yukle.js';s.charset='utf-8';document.body.appendChild(s)}
+document.title=r[1]+' | Şahan Optik Kayseri';var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/cagataygulumser/sahan-optik@a528e06/araclar/yukle.js';s.charset='utf-8';document.body.appendChild(s)}
 if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 //]]></script></body>
 </html>
