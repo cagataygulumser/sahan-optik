@@ -39,9 +39,9 @@ hero = ('<section class="hr"><div class="wrap hr-in">\n<div class="hr-t">\n<p cl
         '<p class="hr-l">Yüzünüze, numaranıza ve gününüze uyanı birlikte buluruz. Acele yok; çayınız da bizden.</p>\n'
         '<div class="hr-c"><a class="btn btn-k" href="#koleksiyon">Koleksiyona göz atın</a><button class="btn btn-l" id="asb2">Bana uygun olanı bul</button></div>\n'
         '<p class="hr-s"><b id="bnc"></b><span>model</span><i></i><b id="bnm"></b><span>marka</span><i></i><b>2</b><span>şube</span></p>\n</div>\n'
-        '<div class="hr-f">' + fig('pl1', 'usta', 'Şahan Optik mağazasında çerçeve anlatımı', 'mağazadan, çerçeve sohbeti', 738, 1110, False)
+        '<div class="hr-f">' + fig('pl1', 'usta', 'Şahan Optik mağazasından bir kare', 'mağazadan, hoş geldiniz', 660, 825, False)
         + fig('pl2', 'gok', 'Kayseri göğü altında bir güneş gözlüğü', 'Kayseri göğü altında') +
-        '<span class="el hr-n">hoş geldiniz!</span>' + OK + '</div>\n</div></section>\n\n'
+        '<span class="el hr-n">çay hazır, buyurun!</span>' + OK + '</div>\n</div></section>\n\n'
         '<section class="fs"><div class="wrap"><button id="hp"></button><div class="hpd" id="hpd"></div></div></section>')
 h = sub('<section class="hr">', '</section>', hero, h)
 h = sub('<section class="mq"', '</section>\n\n', '', h)
@@ -83,14 +83,14 @@ rep("<small>Öne çıkan</small><b><span lang=\"en\">'+esc(p.b)+'</span> '+esc(p
 
 EN = {"Kayseri · 2 şube": "Kayseri · 2 branches", "Gözlük seçmek": "Choosing glasses", "sadece": "is more than", "tarz": "style", "meselesi": "alone;", "değildir.": "it is about fit.",
       "Yüzünüze, numaranıza ve gününüze uyanı birlikte buluruz. Acele yok; çayınız da bizden.": "We find what suits your face, your prescription and your day together. No rush; the tea is on us.",
-      "Koleksiyona göz atın": "Browse the collection", "mağazadan, çerçeve sohbeti": "from the shop, talking frames", "Kayseri göğü altında": "under the Kayseri sky",
-      "hoş geldiniz!": "welcome!", "Haftanın seçimi": "Pick of the week", "İncele →": "View →", "beğendiğinizi sorun, hemen dönelim": "ask about the one you like, we reply fast",
+      "Koleksiyona göz atın": "Browse the collection", "mağazadan, hoş geldiniz": "from the shop, welcome", "Kayseri göğü altında": "under the Kayseri sky",
+      "çay hazır, buyurun!": "the tea is ready, come in!", "Haftanın seçimi": "Pick of the week", "İncele →": "View →", "beğendiğinizi sorun, hemen dönelim": "ask about the one you like, we reply fast",
       "masadaki her şey ikram": "everything on the table is on us", "Bizde işler": "How we", "böyle": "do things", "yürür": "here",
       "Çay demli, ikram bizden": "The tea is brewed and on us", "Masada gördüğünüz her şey ikramımızdır. Acele etmeden bakın.": "Everything you see on the table is our treat. Take your time.",
       "Önce yüzünüze bakarız": "We look at your face first", "Gözlük seçmek tarz kadar yüz şekli ve ölçü işidir; birlikte deneriz.": "Choosing glasses is as much about face shape and size as style; we try them on together.",
       "Fiyatı tek mesajla söyleriz": "One message gets you the price", "WhatsApp'tan yazın; fiyat ve stok bilgisini hemen iletelim.": "Message us on WhatsApp and we send price and stock right away.",
       "Erciyes'in eteğinde": "At the foot of Mount Erciyes", "tek şehir:": "one city:", "Şehir Hastanesi karşısındayız": "Opposite the City Hospital",
-      "Şahan Optik mağazasında çerçeve anlatımı": "Talking frames at the Şahan Optik shop", "Şahan Optik mağazasının önü": "The Şahan Optik shopfront"}
+      "Şahan Optik mağazasından bir kare": "A moment from the Şahan Optik shop", "Şahan Optik mağazasının önü": "The Şahan Optik shopfront"}
 i = s.index('};window.GO_TK=')
 cur = s[s.index('window.GO_EN={'):i]
 s = s[:i] + ''.join(',' + json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v, ensure_ascii=False) for k, v in EN.items() if (json.dumps(k, ensure_ascii=False) + ':') not in cur) + s[i:]

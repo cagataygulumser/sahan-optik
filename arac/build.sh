@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 cd /home/claude/w && python3 donustur.py /home/claude/cagataygulumser/gunes-optik /home/claude/sahan-optik be37c98 >/dev/null
-cd /home/claude/w2 && python3 yeni.py /home/claude/sahan-optik/tema.xml /home/claude/sahan-optik/tema.xml >/dev/null && python3 ozgun.py /home/claude/sahan-optik/tema.xml /home/claude/sahan-optik/tema.xml f01848b
+cd /home/claude/w2 && python3 yeni.py /home/claude/sahan-optik/tema.xml /home/claude/sahan-optik/tema.xml >/dev/null && python3 ozgun.py /home/claude/sahan-optik/tema.xml /home/claude/sahan-optik/tema.xml ab53270
 cd /home/claude/sahan-optik && python3 - <<'PY'
 import re,subprocess,xml.dom.minidom as md
 md.parse('tema.xml')
