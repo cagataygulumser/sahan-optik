@@ -152,3 +152,5 @@ body.so-tam .fab,body.so-tam .fab2,html.pd-fs-on .fab,html.pd-fs-on .fab2{displa
 .sa-kart-g{aspect-ratio:4/3!important;background-position:center 30%!important}
 body.so-arac-sayfa .fab2{display:none}
 @media (max-width:900px){.sa-subeler{grid-template-columns:1fr}.sa-alt-g{min-height:0;aspect-ratio:16/10}}
+.sa-alt > div > img.sa-alt-mark,.yazi-govde .so-arac .sa-alt img.sa-alt-mark{width:168px!important;height:40px!important;min-height:0!important;object-fit:contain;object-position:left center}
+.sa-alt-g > img.sa-alt-logo{width:134px!important;height:32px!important;min-height:0!important;inset:auto!important;left:18px!important;bottom:16px!important}
