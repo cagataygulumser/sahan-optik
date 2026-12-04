@@ -35,6 +35,9 @@ CSS = """
 """
 a = s.index(']]></b:skin>')
 s = s[:a] + CSS + s[a:]
+# pembe yok: kırmızının açık tonları griye
+for a_, b_ in [('#FCEDEE','#F4F4F4'),('#FCEFF0','#F4F4F4'),('#FBE7E9','#F4F4F4'),('#F9D6D9','#EAEAEA'),('#F5B8BE','#D6D6D6'),('#E0404F','#D7192A'),('#F2D4D7','#E4E4E4')]:
+    s = re.sub(re.escape(a_), b_, s, flags=re.I)
 left = sorted(set(m.upper() for m in re.findall(r'#(FF5A1F|101223|D7F54A|E94A12)\b', s, re.I)))
 open(p, 'w', encoding='utf8').write(s)
 print('renk:', len(s), 'kalan eski renk:', left)
