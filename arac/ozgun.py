@@ -39,9 +39,18 @@ hero = ('<section class="hr"><div class="wrap hr-in">\n<div class="hr-t">\n' + E
         '<p class="hr-l">Yüzünüze, numaranıza ve gününüze uyanı birlikte buluruz. Acele yok; çayınız da bizden.</p>\n'
         '<div class="hr-c"><a class="btn btn-k" href="#koleksiyon">Koleksiyona göz atın</a><button class="btn btn-l" id="asb2">Bana uygun olanı bul</button></div>\n'
         '<p class="hr-s"><b id="bnc"></b><span>model</span><i></i><b id="bnm"></b><span>marka</span><i></i><b>2</b><span>şube</span></p>\n</div>\n'
-        '<div class="hr-f">' + fig('pl1', 'usta', 'Şahan Optik mağazasından bir kare', 'mağazadan, hoş geldiniz', 660, 825, False)
-        + fig('pl2', 'gok', 'Kayseri göğü altında bir güneş gözlüğü', 'Kayseri göğü altında') +
-        '<span class="el hr-n">çay hazır, buyurun!</span>' + OK + '</div>\n</div></section>\n\n'
+        '<div class="hr-f nv" id="nv" role="img" aria-label="Erciyes Dağı; gözlük camının içinden net, dışından bulanık görünüyor">'
+        '<div class="nv-k"><div class="nv-b"></div><div class="nv-s"></div>'
+        '<svg class="nv-g" viewBox="-70 -32 140 64" aria-hidden="true"><defs><radialGradient id="nvp" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>'
+        '<g fill="url(#nvp)"><circle cx="-28" cy="0" r="23"/><circle cx="28" cy="0" r="23"/></g>'
+        '<g fill="none" stroke="#111" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="-28" cy="0" r="24"/><circle cx="28" cy="0" r="24"/><path d="M-4 -5Q0 -11 4 -5"/><path d="M-52 -8L-64 -14M52 -8L64 -14"/></g>'
+        '<path d="M-4 -5Q0 -11 4 -5" fill="none" stroke="#D7192A" stroke-width="2.2" stroke-linecap="round"/></svg>'
+        '<span class="nv-c"><b>Erciyes</b>Şahan Optik camından</span>'
+        '</div>'
+        '<svg class="nv-r" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="nvc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="58" fill="#D7192A"/>'
+        '<text font-size="10" font-weight="700" fill="#fff" font-family="Manrope,system-ui,sans-serif"><textPath href="#nvc" textLength="270" lengthAdjust="spacing">ŞAHAN OPTİK · KAYSERİ · NET BAKIŞ ·</textPath></text>'
+        '<g transform="translate(60 60) scale(.42)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="-28" cy="0" r="24"/><circle cx="28" cy="0" r="24"/><path d="M-4 -5Q0 -12 4 -5"/></g></svg>'
+        '<span class="el nv-n">camın içinden bakın</span>' + OK + '</div>\n</div></section>\n\n'
         '<section class="fs"><div class="wrap"><button id="hp"></button><div class="hpd" id="hpd"></div></div></section>')
 h = sub('<section class="hr">', '</section>', hero, h)
 h = sub('<section class="mq"', '</section>\n\n', '', h)
@@ -100,7 +109,7 @@ EN = {"Kayseri · 2 şube": "Kayseri · 2 branches", "Gözlük seçmek": "Choosi
       "Çay demli, ikram bizden": "The tea is brewed and on us", "Masada gördüğünüz her şey ikramımızdır. Acele etmeden bakın.": "Everything you see on the table is our treat. Take your time.",
       "Önce yüzünüze bakarız": "We look at your face first", "Gözlük seçmek tarz kadar yüz şekli ve ölçü işidir; birlikte deneriz.": "Choosing glasses is as much about face shape and size as style; we try them on together.",
       "Fiyatı tek mesajla söyleriz": "One message gets you the price", "WhatsApp'tan yazın; fiyat ve stok bilgisini hemen iletelim.": "Message us on WhatsApp and we send price and stock right away.",
-      "Erciyes'in eteğinde": "At the foot of Mount Erciyes", "Yüzüme hangi gözlük?": "Which frame suits me?", "Yüz şekline göre seçim": "Choose by face shape", "İki şube,": "Two branches,", "Şubelerimiz": "Our branches", "yolunuz düşerse, çay hazır": "drop by, the tea is ready", "tek şehir:": "one city:", "Şehir Hastanesi karşısındayız": "Opposite the City Hospital",
+      "Erciyes'in eteğinde": "At the foot of Mount Erciyes", "Şahan Optik camından": "through a Şahan Optik lens", "bulanık": "blurry", "net": "sharp", "camın içinden bakın": "look through the lens", "Yüzüme hangi gözlük?": "Which frame suits me?", "Yüz şekline göre seçim": "Choose by face shape", "İki şube,": "Two branches,", "Şubelerimiz": "Our branches", "yolunuz düşerse, çay hazır": "drop by, the tea is ready", "tek şehir:": "one city:", "Şehir Hastanesi karşısındayız": "Opposite the City Hospital",
       "Şahan Optik mağazasından bir kare": "A moment from the Şahan Optik shop", "Şahan Optik mağazasının önü": "The Şahan Optik shopfront"}
 i = s.index('};window.GO_TK=')
 cur = s[s.index('window.GO_EN={'):i]
@@ -125,5 +134,19 @@ if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',g
 //]]></script>"""
 ARACSHA = open('/home/claude/w2/ARACSHA').read().strip()
 rep('</body>', ARAC.replace('ARACSHA', ARACSHA) + '</body>')
+NV = """<script>//<![CDATA[
+(function(){var el=document.getElementById('nv');if(!el)return;var k=el.querySelector('.nv-k');
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W=0,H=0,x=0,y=0,tx=0,ty=0,user=0,t0=performance.now();
+function size(){var r=k.getBoundingClientRect();W=r.width;H=r.height;var g=W*0.84;k.style.setProperty('--gw',g+'px');k.style.setProperty('--r',(g*23/140)+'px');k.style.setProperty('--d',(g*28/140)+'px');if(!x){x=tx=W*0.62;y=ty=H*0.34}}
+size();addEventListener('resize',size);
+function mv(e){var r=k.getBoundingClientRect(),p=e.touches?e.touches[0]:e;tx=Math.max(W*.3,Math.min(W*.7,p.clientX-r.left));ty=Math.max(H*.18,Math.min(H*.82,p.clientY-r.top));user=performance.now()}
+k.addEventListener('pointermove',mv);k.addEventListener('touchmove',mv,{passive:true});
+function f(now){if(!rm&&now-user>2200){var s=(now-t0)/1000;tx=W*(0.5+0.16*Math.sin(s*0.45));ty=H*(0.35+0.05*Math.sin(s*0.9))}
+x+=(tx-x)*0.08;y+=(ty-y)*0.08;k.style.setProperty('--x',x+'px');k.style.setProperty('--y',y+'px');
+k.style.setProperty('--tilt',((tx-x)*0.06).toFixed(2)+'deg');requestAnimationFrame(f)}
+requestAnimationFrame(f)})();
+//]]></script>"""
+rep('</body>', NV + '</body>')
 open(OUT, 'w', encoding='utf8').write(s)
 print('özgün yazıldı', len(s))
