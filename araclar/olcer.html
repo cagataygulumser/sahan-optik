@@ -1,6 +1,6 @@
 <div id="cgpd">
 <style>
-#cgpd{--b1:#D7192A;--b2:#E0404F;--y:#FCEDEE;--ink:#111111;--mut:#5E5E5E;--line:#E4E4E4;--bg:#F6F6F6;max-width:none;margin:0 auto;color:var(--ink);font:16px/1.55 "Manrope",system-ui,Arial,sans-serif;text-align:left}
+#cgpd{--b1:#D7192A;--b2:#D7192A;--y:#F4F4F4;--ink:#111111;--mut:#5E5E5E;--line:#E4E4E4;--bg:#F6F6F6;max-width:none;margin:0 auto;color:var(--ink);font:16px/1.55 "Manrope",system-ui,Arial,sans-serif;text-align:left}
 #cgpd *{box-sizing:border-box}
 #cgpd h2,#cgpd h3,#cgpd .num{font-family:"Manrope",system-ui,Arial,sans-serif}
 #cgpd .hd{background:linear-gradient(120deg,var(--b1),var(--b2));color:#fff;border-radius:16px;padding:22px 22px 18px}
@@ -27,7 +27,7 @@
 #cgpd .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #cgpd .note{font-size:.88em;color:var(--mut);margin:10px 0 0}
 #cgpd .warn{background:#fff8e8;border:1px solid #f1d28a;border-radius:10px;padding:11px 14px;font-size:.92em;margin:12px 0 0}
-#cgpd .err{background:#ffeceb;border:1px solid #f0aaa5;border-radius:10px;padding:11px 14px;font-size:.92em;margin:12px 0 0;display:none}
+#cgpd .err{background:#F4F4F4;border:1px solid #D7192A;border-radius:10px;padding:11px 14px;font-size:.92em;margin:12px 0 0;display:none}
 #cgpd .priv{display:flex;gap:8px;align-items:flex-start;font-size:.88em;color:var(--mut);margin-top:12px}
 #cgpd .priv svg{flex:none;margin-top:2px}
 #cgpd ul.chk{margin:0;padding:0 0 0 18px}
@@ -44,7 +44,7 @@
 #cgpd .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 12px}
 #cgpd .chip{font-size:.78em;font-weight:700;padding:4px 10px;border-radius:99px;background:#eef1f6;color:var(--mut);border:1px solid #dde3ec}
 #cgpd .chip.ok{background:#e6f8ee;color:#12753f;border-color:#b4e3c8}
-#cgpd .chip.no{background:#ffeceb;color:#b3261e;border-color:#f0aaa5}
+#cgpd .chip.no{background:#F4F4F4;color:#b3261e;border-color:#D7192A}
 #cgpd .tabs{display:flex;gap:6px;margin:0 0 10px}
 #cgpd .tabs button{flex:1;font:inherit;font-size:.86em;font-weight:700;padding:10px 6px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--mut);cursor:pointer;line-height:1.25}
 #cgpd .tabs button.on{background:var(--b1);border-color:var(--b1);color:#fff}
@@ -92,7 +92,7 @@
 <div class="card">
 <h3>Çerçeve ölçünüz</h3>
 <p style="margin:0 0 6px;font-size:.95em">Gözlüğünüzün sapının iç yüzünde <b>52 &#9633; 18 140</b> gibi bir yazı bulunur. İlk sayı cam genişliği, ikincisi köprü genişliğidir. Bu iki sayı, fotoğraftaki pikselleri milimetreye çevirmek için kullanılır.</p>
-<svg class="temple" viewBox="0 0 380 78" role="img" aria-label="Gözlük sapındaki ölçü yazısı örneği"><path d="M6 34 H292 q44 0 70 30 l6 8 h-22 l-4 -6 q-18 -14 -50 -14 H6 z" fill="#14233b"/><text x="70" y="47" font-family="Arial" font-size="13" fill="#fff"><tspan fill="#F5B8BE" font-weight="700">52</tspan> &#9633; <tspan fill="#F5B8BE" font-weight="700">18</tspan>  140</text><path d="M77 30 v-11 M107 30 v-11" stroke="#D7192A" stroke-width="1.5"/><text x="90" y="13" text-anchor="end" font-family="Arial" font-size="11" fill="#D7192A" font-weight="700">cam genişliği</text><text x="100" y="13" font-family="Arial" font-size="11" fill="#D7192A" font-weight="700">köprü genişliği</text></svg>
+<svg class="temple" viewBox="0 0 380 78" role="img" aria-label="Gözlük sapındaki ölçü yazısı örneği"><path d="M6 34 H292 q44 0 70 30 l6 8 h-22 l-4 -6 q-18 -14 -50 -14 H6 z" fill="#14233b"/><text x="70" y="47" font-family="Arial" font-size="13" fill="#fff"><tspan fill="#D6D6D6" font-weight="700">52</tspan> &#9633; <tspan fill="#D6D6D6" font-weight="700">18</tspan>  140</text><path d="M77 30 v-11 M107 30 v-11" stroke="#D7192A" stroke-width="1.5"/><text x="90" y="13" text-anchor="end" font-family="Arial" font-size="11" fill="#D7192A" font-weight="700">cam genişliği</text><text x="100" y="13" font-family="Arial" font-size="11" fill="#D7192A" font-weight="700">köprü genişliği</text></svg>
 <div class="grid2" style="margin-top:12px">
 <div><label class="f" for="pdA">Cam genişliği (mm)</label><input type="number" id="pdA" min="38" max="66" step="0.5" value="52" inputmode="decimal"></div>
 <div><label class="f" for="pdD">Köprü genişliği (mm)</label><input type="number" id="pdD" min="10" max="28" step="0.5" value="18" inputmode="decimal"></div>

@@ -22,7 +22,7 @@ body.so-arac-sayfa .yol{margin-bottom:14px}
 .sa-ust-ic{flex:1 1 420px;min-width:0;max-width:640px}
 .yazi-govde .so-arac .sa-ust .sa-logo,.sa-ust .sa-logo{display:block;width:134px;height:32px;margin:0 0 16px}
 .sa-etiket{font-weight:700;font-size:12px;line-height:16px;letter-spacing:.09em;text-transform:uppercase;color:#D7192A;margin:0 0 6px}
-.sa-ust .sa-etiket{color:#F5B8BE}
+.sa-ust .sa-etiket{color:#D6D6D6}
 .sa-ust h1{font-weight:800;font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin:0 0 8px;color:#fff;letter-spacing:-.01em}
 .sa-ust .sa-ozet{margin:0;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.86)}
 .sa-gecis{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -50,12 +50,12 @@ body.so-arac-sayfa .yol{margin-bottom:14px}
 .yazi-govde .so-arac a.sa-btn,a.sa-btn{display:inline-flex;align-items:center;justify-content:center;background:#D7192A;color:#fff;font-weight:700;font-size:14.5px;line-height:20px;padding:12px 22px;border-radius:999px;transition:background .2s}
 a.sa-btn:hover{background:#B0121F}
 .yazi-govde .so-arac a.sa-btn.acik,a.sa-btn.acik{background:#fff;color:#111111;box-shadow:inset 0 0 0 1.5px #D5DBE6}
-a.sa-btn.acik:hover{background:#FCEDEE}
+a.sa-btn.acik:hover{background:#F4F4F4}
 
 /* ---------- araçlar sayfası kartları ---------- */
 .sa-kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
 .yazi-govde .so-arac a.sa-kart,a.sa-kart{display:flex;flex-direction:column;background:#fff;border:1px solid #E4E4E4;border-radius:20px;overflow:hidden;color:#111111;transition:box-shadow .2s,transform .2s,border-color .2s}
-a.sa-kart:hover{box-shadow:0 1px 2px rgba(17,17,17,.06),0 18px 36px -16px rgba(17,17,17,.28);transform:translateY(-3px);border-color:#F5B8BE}
+a.sa-kart:hover{box-shadow:0 1px 2px rgba(17,17,17,.06),0 18px 36px -16px rgba(17,17,17,.28);transform:translateY(-3px);border-color:#D6D6D6}
 .sa-kart-g{display:block;aspect-ratio:16/9;background-size:cover;background-position:center}
 .sa-kart-ic{display:flex;flex-direction:column;gap:6px;padding:20px 22px 22px;flex:1}
 .sa-kart .sa-no{font-weight:800;font-size:12px;line-height:16px;letter-spacing:.1em;color:#D7192A}
@@ -77,15 +77,15 @@ body.pdsim-printing .sa-ust,body.pdsim-printing .sa-alt,body.pdsim-printing .yol
 body.pdsim-printing .pdsim-ph::before{content:"";flex:0 0 130px;height:31px;align-self:center;background:url(../brand/logo-yatay.svg) left center/contain no-repeat}
 
 /* ---------- Cam Gösterim Stüdyosu ---------- */
-#cgs{--b1:#D7192A;--b2:#E0404F;--y:#FCEDEE;--ink:#111111;--mut:#5E5E5E;--line:#E4E4E4;--bg:#F6F6F6;
+#cgs{--b1:#D7192A;--b2:#D7192A;--y:#F4F4F4;--ink:#111111;--mut:#5E5E5E;--line:#E4E4E4;--bg:#F6F6F6;
   font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
 #cgs .cgs-tabs,#cgs .cgs-links a{background:linear-gradient(120deg,#111111,#D7192A)}
 #cgs .cgs-tabs::before{content:"";flex:0 0 118px;height:28px;margin:0 8px 0 8px;background:url(../brand/logo-yatay-beyaz.svg) left center/contain no-repeat}
 #cgs .cgs-tab.on{color:#111111}
-#cgs .cgs-hud b{color:#F5B8BE}
-#cgs .cgs-hud .y,.cgs-vit b{background:#FCEDEE;color:#111111}
+#cgs .cgs-hud b{color:#D6D6D6}
+#cgs .cgs-hud .y,.cgs-vit b{background:#F4F4F4;color:#111111}
 #cgs .cgs-hud .y b{color:#111111}
-.cgs-bar button.y{background:#FCEDEE;border-color:#F5B8BE}
+.cgs-bar button.y{background:#F4F4F4;border-color:#D6D6D6}
 .yazi-govde #cgs a{text-decoration:none}
 /* Tüm sekmelerde sahnenin sol altında Şahan Optik logosu */
 #cgs[data-so-sekme] .cgs-stage::after{content:"";position:absolute;left:12px;bottom:12px;z-index:3;width:156px;height:38px;border-radius:999px;pointer-events:none;
@@ -116,10 +116,10 @@ body.so-arac-sayfa .magaza-foto{display:none}
 
 /* tam ekran sunum */
 .sa-tam{flex:0 0 auto;border:0;cursor:pointer;background:#fff;color:#111111;font-family:inherit;font-weight:800;font-size:14px;line-height:18px;padding:13px 20px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
-.sa-tam:hover{background:#FCEDEE}
+.sa-tam:hover{background:#F4F4F4}
 .sa-tam::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:linear-gradient(#111111,#111111) 0 0/5px 2px,linear-gradient(#111111,#111111) 0 0/2px 5px,linear-gradient(#111111,#111111) 100% 0/5px 2px,linear-gradient(#111111,#111111) 100% 0/2px 5px,linear-gradient(#111111,#111111) 0 100%/5px 2px,linear-gradient(#111111,#111111) 0 100%/2px 5px,linear-gradient(#111111,#111111) 100% 100%/5px 2px,linear-gradient(#111111,#111111) 100% 100%/2px 5px;background-repeat:no-repeat}
 .yazi-govde .so-arac a.sa-btn.beyaz,a.sa-btn.beyaz{background:#fff;color:#111111}
-a.sa-btn.beyaz:hover{background:#FCEDEE}
+a.sa-btn.beyaz:hover{background:#F4F4F4}
 /* tam ekranda sitenin yüzen düğmeleri sunumun üstüne binmesin */
 body.so-tam .fab,body.so-tam .fab2,html.pd-fs-on .fab,html.pd-fs-on .fab2{display:none!important}
 
@@ -135,7 +135,7 @@ body.so-tam .fab,body.so-tam .fab2,html.pd-fs-on .fab,html.pd-fs-on .fab2{displa
 .sp-arac .bc a{color:#5E5E5E}
 .so-arac h1,.so-arac h2,.sa-kart b{font-family:"Fraunces",Georgia,serif;font-weight:500;letter-spacing:-.01em}
 .sa-ust,.sa-alt,a.sa-kart{border-radius:6px}
-.sa-ust .sa-etiket{color:#F5B8BE}
+.sa-ust .sa-etiket{color:#D6D6D6}
 .sa-alt-g{position:relative;margin:0;min-height:260px}
 .sa-alt-g img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sa-alt-g::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(17,17,17,.6))}
